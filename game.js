@@ -72,8 +72,15 @@ const L=[
 let sv={u:1,st:[],h:0,mute:0};try{Object.assign(sv,JSON.parse(localStorage.getItem('rt1')||'{}'))}catch(e){}if(sv.done&&sv.u<6){sv.u=6;sv.done=0}L.forEach((_,i)=>sv.st[i]=sv.st[i]||0);const LAST=L.length-1;
 const save=()=>{try{localStorage.setItem('rt1',JSON.stringify(sv))}catch(e){}};
 /* ---------- sound effects only, no music ---------- */
-let ac;const tone=(f,d=.1,ty='sine',v=.12,to)=>{if(sv.mute||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=ty;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start();o.stop(t+d)};
-const wake=()=>{try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()}catch(e){}};
+let ac,mg,sl;const tone=(f,d=.1,ty='sine',v=.12,to)=>{if(sv.mute||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=ty;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(mg);o.start();o.stop(t+d)};
+// phones: play through the ring/silent switch, and louder for small speakers
+const quiet=()=>{const u=new Uint8Array(4044).fill(128),d=new DataView(u.buffer),w=(o,t)=>[...t].forEach((c,i)=>u[o+i]=c.charCodeAt(0));w(0,'RIFF');d.setUint32(4,4036,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,'data');d.setUint32(40,4000,true);const a=new Audio(URL.createObjectURL(new Blob([u],{type:'audio/wav'})));a.loop=true;return a};
+const wake=()=>{try{const as=navigator.audioSession;if(as)as.type=sv.mute?'ambient':'playback';
+ if(!ac){ac=new(window.AudioContext||webkitAudioContext)();mg=ac.createGain();mg.gain.value=2.6;const k=ac.createDynamicsCompressor();mg.connect(k).connect(ac.destination)}
+ if(ac.state!='running')ac.resume();
+ if(!as&&/iP(hone|ad|od)/.test(navigator.userAgent)){sl=sl||quiet();sv.mute?sl.pause():sl.paused&&sl.play().catch(()=>{})}}catch(e){}};
+for(const e of['touchend','click'])addEventListener(e,()=>wake(),{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){sl&&sl.pause();ac&&ac.suspend()}});
 /* ---------- drawing helpers ---------- */
 let c=X;const P=(col,...p)=>{c.fillStyle=col;c.beginPath();c.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.closePath();c.fill()},
 R=(col,x,y,w,h,r=0)=>{c.fillStyle=col;c.beginPath();r?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h);c.fill()},
