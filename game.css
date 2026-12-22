@@ -81,7 +81,7 @@ h2{margin:0 0 6px;font-size:30px;line-height:1.25;color:var(--br)}
 .sheet p{margin:8px 0}.st{height:44px;display:flex;justify-content:center;gap:8px}.st svg{height:40px}
 .card{border-radius:6px;padding:16px 18px;margin:14px 0;color:#fff;text-align:start}
 .card b{display:block;font-size:21px;line-height:1.35}.card q,.card .tx{display:block;quotes:none;font:400 21px/1.85 Amiri,"Traditional Arabic",serif;margin:8px 0}
-.card q{font-weight:700;font-size:24px}.card.br{padding:10px 14px;margin:10px 0;text-align:center}.card.br q{font-size:21px;line-height:1.75;margin:2px 0}.card.br b{font-size:17px}.card small{display:block;font-size:15px;line-height:1.6}
+.card q{font-weight:700;font-size:24px}.card.br{padding:10px 14px;margin:10px 0;text-align:center}.card.br q{font-size:21px;line-height:1.75;margin:2px 0}.card.br b{font-size:17px}.tq{display:grid;gap:10px}.tq button{width:100%;padding:14px;opacity:1}.tq .gd{background:#2f6b3a}.tq .bd{background:#A32B38}.tq .of{opacity:.45}.qk{color:#A32B38;font-weight:700;font-size:17px}.qq{font-size:22px;font-weight:700;line-height:1.5}.qo button{flex:1;padding:14px 8px}.ok{color:#2f6b3a;font-weight:700}.no{color:#8a4b1f;font-weight:700}.card.br .tx{font-size:19px;line-height:1.7;margin:2px 0}.card small{display:block;font-size:15px;line-height:1.6}
 .k{font-size:16px}
 .a{background:#8a4f22}.m{background:var(--cr)}.d{background:#2f6470}.v{background:#4a6334}.g{background:#54426e}
 .steps{display:flex;gap:8px;justify-content:center;margin:4px 0 0}.steps i{width:30px;height:6px;background:var(--sa);border-radius:3px}.steps i.on{background:var(--cr)}
