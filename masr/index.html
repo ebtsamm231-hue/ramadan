@@ -720,7 +720,7 @@ function backdrop(l,x0,gy,home){const bs=Math.max(1,Math.min(1.5,gy/440)),a=mix(
  const tn=l.sky[0],am=bg=='sohour'?.5:nt&&!home?.34:.2;
  lay(.3,238,i=>{const k=((i%60)+60)%60;if(bg=='qalaa'?k%3:k%4==3)return;hs(k,tn,am,{awn:bg=='azhar'||bg=='maeda'});if(bg!='qalaa'&&k%4==1)wash(196,250,-150)},bs*.8);
  if(l.zi)lay(.36,300,i=>{const y=-Math.min(gy*.74/bs,392);c.translate(0,y);stamp('zi'+(i&1),-20,-24,340,120,()=>zina(0,0,300,0,74,8,27));},bs);
- if(bg=='qalaa'){lay(.42,640,i=>{c.translate(60,0);oven();c.translate(330,0);cannon();const q=(T*.5+i*.37)%3;if(q<.8)for(let j=0;j<4;j++)O('#ffffff'+Math.round((.8-q)*130).toString(16).padStart(2,'0'),58+q*50+j*11,-44-q*32+Math.sin(j*2)*9,9+q*18)})}
+ if(bg=='qalaa'){lay(.42,640,i=>{c.translate(60,0);oven();c.translate(330,0);cannon();const q=((T*.5+i*.37)%3+3)%3;if(q<.8)for(let j=0;j<4;j++)O('#ffffff'+Math.round((.8-q)*130).toString(16).padStart(2,'0'),58+q*50+j*11,-44-q*32+Math.sin(j*2)*9,9+q*18)})}
  if(bg=='maeda')lay(.42,350,()=>{c.translate(10,0);table()});
  if(bg=='sohour')lay(.42,760,i=>{c.translate(300+((T*9)%60),0);man()})}
 function sky(l,x0,gy,home){const g=c.createLinearGradient(0,0,0,CH*.72);g.addColorStop(0,l.sky[0]);g.addColorStop(1,l.sky[1]);c.fillStyle=g;c.fillRect(0,0,cv.width,CH)}
